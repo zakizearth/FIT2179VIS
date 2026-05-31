@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "config": {
+    "view": {"stroke": "transparent"}
+  },
+  "width": 600,
+  "height": 45,
+  "data": {
+    "url": "top_scorers_isotype.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.contribution_type === 'goals' ? '⚽' : datum.flag",
+      "as": "emoji"
+    },
+    {
+      "window": [{"op": "rank", "as": "rank"}], 
+      "groupby": ["player", "contribution_type"]
+    }
+  ],
+  "mark": {
+    "type": "text", 
+    "baseline": "middle"
+  },
+  "encoding": {
+    "x": {
+      "field": "rank", 
+      "type": "ordinal", 
+      "axis": null
+    },
+    "y": {
+      "field": "contribution_type", 
+      "type": "nominal", 
+      "axis": null, 
+      "sort": ["goals", "assists"]
+    },
+    "row": {
+      "field": "player",
+      "type": "nominal",
+      "sort": {"field": "player_rank", "op": "min"},
+      "header": {
+        "title": null,
+        "labelColor": "#f0f6fc",
+        "labelFontSize": 12,
+        "labelAngle": 0,
+        "labelAlign": "left"
+      }
+    },
+    "text": {
+      "field": "emoji", 
+      "type": "nominal"
+    },
+    "size": {
+      "value": 22
+    },
+    "tooltip": [
+      {"field": "player", "type": "nominal", "title": "Player"},
+      {"field": "team", "type": "nominal", "title": "Country"},
+      {"field": "contribution_type", "type": "nominal", "title": "Type"},
+      {"field": "xg", "type": "quantitative", "title": "Tournament xG"}
+    ]
+  }
+}

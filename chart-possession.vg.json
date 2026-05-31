@@ -1,0 +1,77 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 240,
+  "data": { "url": "data.csv" },
+  "transform": [
+    { "filter": "datum.home_team == 'Argentina' || datum.away_team == 'Argentina'" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.away_team : datum.home_team", "as": "Opponent" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.home_possession : datum.away_possession", "as": "Possession %" },
+    { "calculate": "datum.home_team == 'Argentina' ? (datum.home_completed_passes / datum.home_attempted_pases) * 100 : (datum.away_completed_passes / datum.away_attempted_pases) * 100", "as": "Passing Accuracy %" },
+    { "calculate": "datum.match", "as": "MatchNumber" },
+    { "fold": ["Possession %", "Passing Accuracy %"], "as": ["Metric", "Percentage"] }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "line", "point": true, "strokeWidth": 2.5 },
+      "encoding": {
+        "x": {
+          "field": "Opponent",
+          "type": "nominal",
+          "title": "Match Opponent",
+          "sort": {"field": "MatchNumber"},
+          "axis": {"labelAngle": -30}
+        },
+        "y": {
+          "field": "Percentage",
+          "type": "quantitative",
+          "title": "Percentage (%)",
+          "scale": {"domain": [0, 100]}
+        },
+        "color": {
+          "field": "Metric",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Possession %", "Passing Accuracy %"],
+            "range": ["#d4a017", "#58a6ff"]
+          },
+          "legend": { "orient": "top", "title": null }
+        }
+      }
+    },
+    {
+      "mark": { "type": "area", "opacity": 0.1, "line": false },
+      "encoding": {
+        "x": { "field": "Opponent", "type": "nominal", "sort": {"field": "MatchNumber"} },
+        "y": { "field": "Percentage", "type": "quantitative" },
+        "color": { "field": "Metric", "type": "nominal", "scale": { "domain": ["Possession %", "Passing Accuracy %"], "range": ["#d4a017", "#58a6ff"] } }
+      }
+    },
+    {
+      "description": "80% reference line — passing accuracy floor",
+      "mark": { "type": "rule", "strokeDash": [4, 4], "strokeWidth": 1, "color": "#444c56" },
+      "encoding": { "y": {"datum": 80} }
+    },
+    {
+      "description": "Annotation — 80% floor label",
+      "mark": { "type": "text", "align": "left", "dx": 4, "dy": -6, "fontSize": 8, "color": "#6e7681", "fontStyle": "italic" },
+      "data": { "values": [{"x": "Saudi Arabia", "y": 80, "label": "80% — consistent floor for passing accuracy"}] },
+      "encoding": {
+        "x":    { "field": "x", "type": "nominal" },
+        "y":    { "field": "y", "type": "quantitative", "scale": {"domain": [0, 100]} },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Annotation — Saudi Arabia dip",
+      "mark": { "type": "text", "align": "center", "dy": 16, "fontSize": 8, "fontStyle": "italic", "color": "#f85149" },
+      "data": { "values": [{"x": "Saudi Arabia", "y": 69, "label": "69% possession\n— still lost"}] },
+      "encoding": {
+        "x":    { "field": "x", "type": "nominal" },
+        "y":    { "field": "y", "type": "quantitative", "scale": {"domain": [0, 100]} },
+        "text": { "field": "label" }
+      }
+    }
+  ],
+  "config": { "view": {"stroke": "transparent"} }
+}

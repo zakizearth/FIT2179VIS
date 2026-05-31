@@ -1,0 +1,101 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 360,
+  "data": { "url": "top_scorers.csv", "format": { "type": "csv" } },
+  "params": [
+    {
+      "name": "min_minutes",
+      "value": 0,
+      "bind": {
+        "input": "range", "min": 0, "max": 600, "step": 50,
+        "name": "Min. Minutes Played: "
+      }
+    }
+  ],
+  "transform": [
+    { "calculate": "toNumber(datum.goals)",   "as": "goals_n"   },
+    { "calculate": "toNumber(datum.assists)",  "as": "assists_n"  },
+    { "calculate": "toNumber(datum.xg)",       "as": "xg_n"       },
+    { "calculate": "toNumber(datum.minutes)",  "as": "minutes_n"  },
+    { "filter": "datum.minutes_n >= min_minutes" },
+    { "calculate": "datum.goals_n + datum.assists_n", "as": "total_n" }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusTopRight": 3, "cornerRadiusBottomRight": 3 },
+      "encoding": {
+        "y": {
+          "field": "player", "type": "nominal",
+          "sort": { "field": "goals_n", "op": "max", "order": "descending" },
+          "axis": { "title": null, "labelFontSize": 13 }
+        },
+        "x": {
+          "field": "goals_n", "type": "quantitative",
+          "axis": { "title": "Direct Goal Contributions", "tickMinStep": 1 }
+        },
+        "color": {
+          "condition": { "test": "datum.player === 'Lionel Messi'", "value": "#58a6ff" },
+          "value": "#123a70"
+        },
+        "tooltip": [
+          { "field": "player",    "title": "Player"   },
+          { "field": "team",      "title": "Team"     },
+          { "field": "goals_n",   "title": "Goals"    },
+          { "field": "assists_n", "title": "Assists"  },
+          { "field": "xg_n",      "title": "xG",      "format": ".1f" },
+          { "field": "minutes_n", "title": "Minutes"  }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "bar", "cornerRadiusTopRight": 3, "cornerRadiusBottomRight": 3, "opacity": 0.75 },
+      "encoding": {
+        "y": { "field": "player", "type": "nominal", "sort": { "field": "goals_n", "op": "max", "order": "descending" } },
+        "x":  { "field": "total_n",  "type": "quantitative" },
+        "x2": { "field": "goals_n" },
+        "color": { "value": "#d4a017" }
+      }
+    },
+    {
+      "transform": [{ "filter": "datum.player === 'Lionel Messi'" }],
+      "mark": { "type": "text", "align": "left", "dx": 6, "fontSize": 10, "fontStyle": "italic", "fontWeight": 900 },
+      "encoding": {
+        "y": { "field": "player", "type": "nominal", "sort": { "field": "goals_n", "op": "max", "order": "descending" } },
+        "x":    { "field": "goals_n", "type": "quantitative" },
+        "text": { "value": "🐐 Golden Ball Winner" },
+        "color": { "value": "#021704" }
+      }
+    },
+    {
+      "description": "Annotation — Mbappé top scorer note",
+      "mark": { "type": "text", "align": "left", "dx": 6, "dy": 0, "fontSize": 10, "fontStyle": "italic", "fontWeight": 900, "color": "#5a0500" },
+      "data": { "values": [{"player": "Kylian Mbappé", "goals_n": 8, "label": "← Golden Boot: 8 goals"}] },
+      "encoding": {
+        "y":    { "field": "player",  "type": "nominal", "sort": { "field": "goals_n", "op": "max", "order": "descending" } },
+        "x":    { "field": "goals_n", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"Type": "Goals", "Color": "#123a70"},
+          {"Type": "Goals (Messi)", "Color": "#58a6ff"},
+          {"Type": "Assists", "Color": "#d4a017"}
+        ]
+      },
+      "mark": {"type": "square", "size": 0, "opacity": 0},
+      "encoding": {
+        "color": {
+          "field": "Type", "type": "nominal",
+          "scale": {
+            "domain": ["Goals", "Goals (Messi)", "Assists"],
+            "range": ["#123a70", "#58a6ff", "#d4a017"]
+          },
+          "legend": { "title": "Contribution Key", "orient": "bottom-right", "offset": 10, "padding": 8, "cornerRadius": 4 }
+        }
+      }
+    }
+  ]
+}

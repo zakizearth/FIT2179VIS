@@ -1,0 +1,526 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Group Stage Swimlane Dot Matrix \u2014 all 32 teams ranked by group finish.",
+  "width": "container",
+  "height": 420,
+  "data": {
+    "url": "group_stage_teams.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.points)",
+      "as": "points_n"
+    },
+    {
+      "calculate": "toNumber(datum.goal_difference)",
+      "as": "gd_n"
+    },
+    {
+      "calculate": "toNumber(datum.goals_for)",
+      "as": "gf_n"
+    },
+    {
+      "calculate": "toNumber(datum.goals_against)",
+      "as": "ga_n"
+    },
+    {
+      "calculate": "toNumber(datum.xg_scored)",
+      "as": "xg_n"
+    },
+    {
+      "calculate": "toNumber(datum.rank)",
+      "as": "rank_n"
+    },
+    {
+      "calculate": "datum.group == 1 ? 'A' : datum.group == 2 ? 'B' : datum.group == 3 ? 'C' : datum.group == 4 ? 'D' : datum.group == 5 ? 'E' : datum.group == 6 ? 'F' : datum.group == 7 ? 'G' : 'H'",
+      "as": "group_label"
+    },
+    {
+      "calculate": "datum.rank_n <= 2 ? 'Qualified' : 'Eliminated'",
+      "as": "status"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Non-Argentina team dots",
+      "transform": [
+        {
+          "filter": "datum.is_argentina !== 'Yes'"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "opacity": 0.85,
+        "stroke": "#1f242c",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "rank_n",
+          "type": "quantitative",
+          "title": "Finishing Position within Group",
+          "scale": {
+            "domain": [
+              0.5,
+              4.5
+            ]
+          },
+          "axis": {
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "labelExpr": "datum.value == 1 ? '1st' : datum.value == 2 ? '2nd' : datum.value == 3 ? '3rd' : '4th'",
+            "grid": false,
+            "titleColor": "#6e7681",
+            "labelColor": "#6e7681",
+            "labelFontSize": 11
+          }
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "title": "Group",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "axis": {
+            "title": "Group",
+            "labelFontSize": 14,
+            "labelFontWeight": "bold",
+            "labelColor": "#c9d1d9",
+            "titleColor": "#6e7681",
+            "grid": true,
+            "gridColor": "#21262d",
+            "gridWidth": 1
+          }
+        },
+        "color": {
+          "field": "confederation",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "UEFA",
+              "CONMEBOL",
+              "AFC",
+              "CAF",
+              "CONCACAF"
+            ],
+            "range": [
+              "#38bdf8",
+              "#fbbf24",
+              "#e879f9",
+              "#fb923c",
+              "#a78bfa"
+            ]
+          },
+          "legend": {
+            "title": "Confederation",
+            "orient": "right",
+            "offset": 16,
+            "padding": 8,
+            "rowPadding": 6,
+            "cornerRadius": 6,
+            "labelFontSize": 11,
+            "titleFontSize": 11
+          }
+        },
+        "size": {
+          "field": "gf_n",
+          "type": "quantitative",
+          "title": "Goals Scored",
+          "scale": {
+            "range": [
+              80,
+              520
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "cornerRadius": 6,
+            "padding": 8,
+            "title": "Goals Scored",
+            "labelFontSize": 11,
+            "titleFontSize": 11,
+            "offset": 16
+          }
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "group_label",
+            "title": "Group"
+          },
+          {
+            "field": "rank_n",
+            "title": "Group Rank"
+          },
+          {
+            "field": "points_n",
+            "title": "Points"
+          },
+          {
+            "field": "gf_n",
+            "title": "Goals For"
+          },
+          {
+            "field": "ga_n",
+            "title": "Goals Against"
+          },
+          {
+            "field": "gd_n",
+            "title": "Goal Difference"
+          },
+          {
+            "field": "xg_n",
+            "title": "xG (Expected Goals)"
+          },
+          {
+            "field": "status",
+            "title": "Status"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Argentina hero dot \u2014 white ring highlight",
+      "transform": [
+        {
+          "filter": "datum.is_argentina === 'Yes'"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "opacity": 1,
+        "stroke": "#ffffff",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "x": {
+          "field": "rank_n",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.5,
+              4.5
+            ]
+          }
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "color": {
+          "value": "#58a6ff"
+        },
+        "size": {
+          "value": 650
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "\ud83c\udfc6 Champion"
+          },
+          {
+            "field": "group_label",
+            "title": "Group"
+          },
+          {
+            "field": "points_n",
+            "title": "Points"
+          },
+          {
+            "field": "gf_n",
+            "title": "Goals For"
+          },
+          {
+            "field": "gd_n",
+            "title": "Goal Difference"
+          },
+          {
+            "field": "xg_n",
+            "title": "xG"
+          },
+          {
+            "field": "status",
+            "title": "Status"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Argentina name label",
+      "transform": [
+        {
+          "filter": "datum.is_argentina === 'Yes'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 24,
+        "dy": -6,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#58a6ff"
+      },
+      "encoding": {
+        "x": {
+          "field": "rank_n",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.5,
+              4.5
+            ]
+          }
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "text": {
+          "value": "\ud83c\udfc6 Argentina"
+        }
+      }
+    },
+    {
+      "description": "Argentina callout note",
+      "transform": [
+        {
+          "filter": "datum.is_argentina === 'Yes'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 24,
+        "dy": 10,
+        "fontSize": 8,
+        "fontStyle": "italic",
+        "color": "#d4a017"
+      },
+      "encoding": {
+        "x": {
+          "field": "rank_n",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.5,
+              4.5
+            ]
+          }
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "text": {
+          "value": "Lost to Saudi Arabia (GS), still qualified"
+        }
+      }
+    },
+    {
+      "description": "Team name labels below each dot",
+      "transform": [
+        {
+          "filter": "datum.is_argentina !== 'Yes'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": 25,
+        "fontSize": 9,
+        "color": "#8b949e"
+      },
+      "encoding": {
+        "x": {
+          "field": "rank_n",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.5,
+              4.5
+            ]
+          }
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "text": {
+          "field": "team",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "Dashed vertical divider at x=2.5 \u2014 qualified vs eliminated boundary",
+      "transform": [
+        {
+          "filter": "datum.rank_n == 1"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.5,
+        "color": "#58a6ff",
+        "opacity": 0.45,
+        "x": {
+          "expr": "scale('x', 2.5)"
+        }
+      },
+      "encoding": {
+        "x": {
+          "datum": 2.5,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "description": "QUALIFIED column header \u2014 positioned over rank 1 dot of group A using data",
+      "transform": [
+        {
+          "filter": "datum.group_label === 'A' && datum.rank_n === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -34,
+        "fontSize": 9,
+        "fontWeight": 700,
+        "color": "#58a6ff"
+      },
+      "encoding": {
+        "x": {
+          "datum": 1.5,
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "text": {
+          "value": "\u2713  QUALIFIED"
+        }
+      }
+    },
+    {
+      "description": "ELIMINATED column header \u2014 positioned over rank 3 dot of group A",
+      "transform": [
+        {
+          "filter": "datum.group_label === 'A' && datum.rank_n === 3"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -34,
+        "fontSize": 9,
+        "fontWeight": 700,
+        "color": "#f85149"
+      },
+      "encoding": {
+        "x": {
+          "datum": 3.5,
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "group_label",
+          "type": "nominal",
+          "sort": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        "text": {
+          "value": "\u2717  ELIMINATED"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": "transparent"
+    }
+  }
+}

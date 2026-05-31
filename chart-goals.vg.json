@@ -1,0 +1,102 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Diverging Match-Result Timeline mapping Argentina's defensive and attacking balance.",
+  "width": "container",
+  "height": 240,
+  "data": { "url": "data.csv" },
+  "transform": [
+    { "filter": "datum.home_team == 'Argentina' || datum.away_team == 'Argentina'" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.away_team : datum.home_team", "as": "Opponent" },
+    { "calculate": "datum.Opponent == 'Saudi Arabia' ? 1 : datum.Opponent == 'Mexico' ? 2 : datum.Opponent == 'Poland' ? 2 : datum.Opponent == 'Australia' ? 2 : datum.Opponent == 'Netherlands' ? 2 : datum.Opponent == 'Croatia' ? 3 : datum.Opponent == 'France' ? 3 : 0", "as": "Scored" },
+    { "calculate": "datum.Opponent == 'Saudi Arabia' ? 2 : datum.Opponent == 'Mexico' ? 0 : datum.Opponent == 'Poland' ? 0 : datum.Opponent == 'Australia' ? 1 : datum.Opponent == 'Netherlands' ? 2 : datum.Opponent == 'Croatia' ? 0 : datum.Opponent == 'France' ? 3 : 0", "as": "Conceded Raw" },
+    { "calculate": "0 - datum['Conceded Raw']", "as": "Conceded Negative" }
+  ],
+  "layer": [
+    {
+      "description": "Argentina Goals Scored (Upward)",
+      "mark": { "type": "bar", "width": 24, "cornerRadiusTopLeft": 4, "cornerRadiusTopRight": 4, "color": "#58a6ff" },
+      "encoding": {
+        "x": {
+          "field": "Opponent",
+          "type": "nominal",
+          "title": "Match Opponent",
+          "sort": ["Saudi Arabia", "Mexico", "Poland", "Australia", "Netherlands", "Croatia", "France"],
+          "axis": {"labelAngle": -30, "grid": false}
+        },
+        "y": {
+          "field": "Scored",
+          "type": "quantitative",
+          "title": "Goals Scored / Conceded",
+          "scale": {"domain": [-4, 4]},
+          "axis": {
+            "labelExpr": "datum.value < 0 ? abs(datum.value) : datum.value",
+            "tickMinStep": 1
+          }
+        },
+        "tooltip": [
+          {"field": "Opponent", "type": "nominal", "title": "Opponent"},
+          {"field": "Scored", "type": "quantitative", "title": "Goals Scored"}
+        ]
+      }
+    },
+    {
+      "description": "Opponent Goals Conceded (Downward)",
+      "mark": { "type": "bar", "width": 24, "cornerRadiusBottomLeft": 4, "cornerRadiusBottomRight": 4, "color": "#f85149" },
+      "encoding": {
+        "x": {
+          "field": "Opponent",
+          "type": "nominal",
+          "sort": ["Saudi Arabia", "Mexico", "Poland", "Australia", "Netherlands", "Croatia", "France"]
+        },
+        "y": { "field": "Conceded Negative", "type": "quantitative" },
+        "tooltip": [
+          {"field": "Opponent", "type": "nominal", "title": "Opponent"},
+          {"field": "Conceded Raw", "type": "quantitative", "title": "Goals Conceded"}
+        ]
+      }
+    },
+    {
+      "description": "Central Zero Separation Baseline",
+      "mark": { "type": "rule", "color": "#ffffff", "strokeWidth": 1.5 },
+      "encoding": { "y": {"datum": 0} }
+    },
+    {
+      "description": "Annotation — Goals Scored label",
+      "mark": { "type": "text", "align": "left", "dx": 4, "dy": 0, "fontSize": 9, "fontWeight": 600, "color": "#58a6ff" },
+      "data": { "values": [{"y": 3.7, "label": "▲ Goals Scored (Argentina)"}] },
+      "encoding": {
+        "y":    { "field": "y",     "type": "quantitative", "scale": {"domain": [-4, 4]} },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Annotation — Goals Conceded label",
+      "mark": { "type": "text", "align": "left", "dx": 4, "dy": 0, "fontSize": 9, "fontWeight": 600, "color": "#f85149" },
+      "data": { "values": [{"y": -3.7, "label": "▼ Goals Conceded (Opponents)"}] },
+      "encoding": {
+        "y":    { "field": "y",     "type": "quantitative", "scale": {"domain": [-4, 4]} },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Annotation — Saudi Arabia shock loss",
+      "mark": { "type": "text", "align": "center", "dy": -32, "fontSize": 8, "fontStyle": "italic", "color": "#d4a017" },
+      "data": { "values": [{"Opponent": "Saudi Arabia", "y": -2, "label": "Shock loss\n(GS Day 1)"}] },
+      "encoding": {
+        "x":    { "field": "Opponent", "type": "nominal", "sort": ["Saudi Arabia","Mexico","Poland","Australia","Netherlands","Croatia","France"] },
+        "y":    { "field": "y",        "type": "quantitative", "scale": {"domain": [-4, 4]} },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Annotation — France Final",
+      "mark": { "type": "text", "align": "center", "dy": -36, "fontSize": 8, "fontStyle": "italic", "color": "#d4a017" },
+      "data": { "values": [{"Opponent": "France", "y": 3, "label": "🏆 World Cup\nFinal"}] },
+      "encoding": {
+        "x":    { "field": "Opponent", "type": "nominal", "sort": ["Saudi Arabia","Mexico","Poland","Australia","Netherlands","Croatia","France"] },
+        "y":    { "field": "y",        "type": "quantitative", "scale": {"domain": [-4, 4]} },
+        "text": { "field": "label" }
+      }
+    }
+  ]
+}

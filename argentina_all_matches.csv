@@ -1,0 +1,8 @@
+match,sort_order,opponent,stage,arg_goals,opp_goals,arg_xg,opp_xg,arg_possession,opp_possession,arg_shots,opp_shots,arg_sot,opp_sot,arg_passes_pct,opp_passes_pct
+5,1,Saudi Arabia,Group Stage,1,2,2.2,0.1,69,31,14,3,5,2,82.9,66.3
+24,2,Mexico,Group Stage,2,0,0.3,0.3,58,42,5,4,2,1,82.9,74.3
+40,3,Poland,Group Stage,2,0,3.5,0.3,73,27,22,4,10,0,90.8,77.4
+50,4,Australia,Round of 16,2,1,1.6,0.6,60,40,14,5,5,1,87.1,80.5
+58,5,Netherlands,Quarter Final,2,2,1.9,0.6,48,52,13,6,4,2,81.9,81.6
+61,6,Croatia,Semi Final,3,0,2.3,0.5,40,60,8,12,6,2,82.4,85.5
+64,7,France,Final,3,3,3.3,2.2,54,46,19,8,9,3,80.4,74.9

@@ -1,0 +1,33 @@
+team,group,points,goals_for,goals_against,goal_difference,xg_scored,rank,confederation,advanced,is_argentina
+Netherlands,1,7,5,1,4,2.4,1,UEFA,Advanced,No
+Senegal,1,6,5,4,1,3.8,2,CAF,Advanced,No
+Ecuador,1,4,4,3,1,3.7,3,CONMEBOL,Eliminated,No
+Qatar,1,0,1,7,-6,1.4,4,AFC,Eliminated,No
+England,2,7,9,2,7,5.2,1,UEFA,Advanced,No
+United States,2,5,2,1,1,2.6,2,CONCACAF,Eliminated,No
+IR Iran,2,3,4,7,-3,3.2,3,AFC,Eliminated,No
+Wales,2,1,1,6,-5,2.7,4,UEFA,Eliminated,No
+Argentina,3,6,5,2,3,6.0,1,CONMEBOL,Advanced,Yes
+Poland,3,4,2,2,0,2.8,2,UEFA,Advanced,No
+Mexico,3,4,2,3,-1,3.3,3,CONCACAF,Eliminated,No
+Saudi Arabia,3,3,3,5,-2,3.0,4,AFC,Eliminated,No
+France,4,6,6,3,3,7.2,1,UEFA,Advanced,No
+Australia,4,6,3,4,-1,1.7,2,AFC,Advanced,No
+Tunisia,4,4,1,1,0,2.3,3,CAF,Eliminated,No
+Denmark,4,1,1,3,-2,2.7,4,UEFA,Eliminated,No
+Japan,5,6,4,3,1,3.8,1,AFC,Advanced,No
+Spain,5,4,9,3,6,5.2,2,UEFA,Advanced,No
+Germany,5,4,6,5,1,10.1,3,UEFA,Eliminated,No
+Costa Rica,5,3,3,11,-8,1.4,4,CONCACAF,Eliminated,No
+Morocco,6,7,4,1,3,2.4,1,CAF,Advanced,No
+Croatia,6,5,4,1,3,3.8,2,UEFA,Advanced,No
+Belgium,6,4,1,2,-1,4.7,3,UEFA,Eliminated,No
+Canada,6,0,2,7,-5,4.2,4,CONCACAF,Eliminated,No
+Brazil,7,6,3,1,2,5.9,1,CONMEBOL,Advanced,No
+Switzerland,7,6,4,3,1,4.4,2,UEFA,Advanced,No
+Cameroon,7,4,4,4,0,3.4,3,CAF,Eliminated,No
+Serbia,7,1,5,8,-3,3.4,4,UEFA,Eliminated,No
+Portugal,8,6,6,4,2,4.6,1,UEFA,Advanced,No
+Korea Republic,8,4,4,4,0,4.1,2,AFC,Advanced,No
+Uruguay,8,4,2,2,0,3.7,3,CONMEBOL,Eliminated,No
+Ghana,8,3,5,7,-2,4.1,4,CAF,Eliminated,No

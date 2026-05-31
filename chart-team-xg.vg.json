@@ -1,0 +1,372 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 425,
+  "data": {
+    "url": "team_xg_goals.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.goals)",
+      "as": "goals_n"
+    },
+    {
+      "calculate": "toNumber(datum.xg)",
+      "as": "xg_n"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1,
+        "color": "#30363d"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 18
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": -12,
+        "fontSize": 9,
+        "color": "#6e7681",
+        "fontStyle": "italic"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 14,
+            "y": 14
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "\u2191 Scored more than expected"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": 14,
+        "fontSize": 9,
+        "color": "#6e7681",
+        "fontStyle": "italic"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 3,
+            "y": 3
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "\u2193 Scored fewer than expected"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.is_argentina !== 'Argentina'"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "xg_n",
+          "type": "quantitative",
+          "axis": {
+            "title": "Expected Goals (xG)",
+            "tickMinStep": 1
+          },
+          "scale": {
+            "domain": [
+              0,
+              19
+            ]
+          }
+        },
+        "y": {
+          "field": "goals_n",
+          "type": "quantitative",
+          "axis": {
+            "title": "Actual Goals Scored",
+            "tickMinStep": 1
+          },
+          "scale": {
+            "domain": [
+              0,
+              19
+            ]
+          }
+        },
+        "color": {
+          "field": "confederation",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "UEFA",
+              "CONMEBOL",
+              "AFC",
+              "CAF",
+              "CONCACAF",
+              "Other"
+            ],
+            "range": [
+              "#4a9fd5",
+              "#c9a84c",
+              "#e05c5c",
+              "#fb923c",
+              "#a78bfa",
+              "#8b949e"
+            ]
+          },
+          "legend": {
+            "title": "Confederation",
+            "orient": "bottom-right",
+            "labelFontSize": 11,
+            "titleFontSize": 11
+          }
+        },
+        "size": {
+          "value": 80
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "goals_n",
+            "title": "Goals Scored"
+          },
+          {
+            "field": "xg_n",
+            "title": "Expected Goals (xG)",
+            "format": ".1f"
+          },
+          {
+            "field": "xg_net",
+            "title": "Goals vs xG",
+            "format": "+.1f"
+          },
+          {
+            "field": "confederation",
+            "title": "Confederation"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.is_argentina === 'Argentina'"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "xg_n",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "goals_n",
+          "type": "quantitative"
+        },
+        "color": {
+          "value": "#58a6ff"
+        },
+        "size": {
+          "value": 220
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "\ud83c\udfc6 Team"
+          },
+          {
+            "field": "goals_n",
+            "title": "Goals Scored"
+          },
+          {
+            "field": "xg_n",
+            "title": "Expected Goals (xG)",
+            "format": ".1f"
+          },
+          {
+            "field": "xg_net",
+            "title": "Goals vs xG",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.is_argentina === 'Argentina'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 14,
+        "dy": -4,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#58a6ff"
+      },
+      "encoding": {
+        "x": {
+          "field": "xg_n",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "goals_n",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "\ud83c\udfc6 Argentina"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.is_argentina !== 'Argentina'"
+        },
+        {
+          "filter": "datum.goals_n >= 8 || datum.xg_n >= 10"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -4,
+        "fontSize": 10,
+        "color": "#8b949e"
+      },
+      "encoding": {
+        "x": {
+          "field": "xg_n",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "goals_n",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "team",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "Annotation \u2014 Germany xG outlier (high xG, low goals)",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": 10,
+        "fontSize": 8,
+        "fontStyle": "italic",
+        "color": "#d4a017"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 10.1,
+            "y": 6,
+            "label": "Germany: high xG,\neliminated in groups"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              19
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              19
+            ]
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

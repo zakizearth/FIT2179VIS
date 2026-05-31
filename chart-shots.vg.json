@@ -1,0 +1,71 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 240,
+  "data": { "url": "data.csv" },
+  "transform": [
+    { "filter": "datum.home_team == 'Argentina' || datum.away_team == 'Argentina'" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.away_team : datum.home_team", "as": "Opponent" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.home_total_shots : datum.away_total_shots", "as": "Total Shots" },
+    { "calculate": "datum.home_team == 'Argentina' ? datum.home_sot : datum.away_sot", "as": "Shots on Target" },
+    { "calculate": "datum.match", "as": "MatchNumber" }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "bar", "color": "#21262d", "size": 24, "cornerRadiusTopLeft": 3, "cornerRadiusTopRight": 3 },
+      "encoding": {
+        "x": {
+          "field": "Opponent",
+          "type": "nominal",
+          "title": "Match Opponent",
+          "sort": {"field": "MatchNumber"},
+          "axis": {"labelAngle": -30}
+        },
+        "y": {
+          "field": "Total Shots",
+          "type": "quantitative",
+          "title": "Shots Attempted"
+        },
+        "tooltip": [{"field": "Total Shots", "type": "quantitative", "title": "Total Shots"}]
+      }
+    },
+    {
+      "mark": { "type": "bar", "color": "#58a6ff", "size": 14, "cornerRadiusTopLeft": 2, "cornerRadiusTopRight": 2 },
+      "encoding": {
+        "x": { "field": "Opponent", "type": "nominal", "sort": {"field": "MatchNumber"} },
+        "y": { "field": "Shots on Target", "type": "quantitative" },
+        "tooltip": [{"field": "Shots on Target", "type": "quantitative", "title": "Shots on Target"}]
+      }
+    },
+    {
+      "description": "Legend annotation — dark bar = total shots",
+      "mark": { "type": "text", "align": "right", "dx": -4, "dy": 0, "fontSize": 9, "fontWeight": 600, "color": "#8b949e" },
+      "data": { "values": [{"x": "Poland", "y": 22, "label": "Total shots"}] },
+      "encoding": {
+        "x":    { "field": "x", "type": "nominal", "sort": {"field": "MatchNumber"} },
+        "y":    { "field": "y", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Legend annotation — blue bar = on target",
+      "mark": { "type": "text", "align": "right", "dx": -4, "dy": 0, "fontSize": 9, "fontWeight": 600, "color": "#58a6ff" },
+      "data": { "values": [{"x": "Poland", "y": 10, "label": "On target"}] },
+      "encoding": {
+        "x":    { "field": "x", "type": "nominal", "sort": {"field": "MatchNumber"} },
+        "y":    { "field": "y", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    },
+    {
+      "description": "Annotation — Poland peak performance",
+      "mark": { "type": "text", "align": "center", "dy": -12, "fontSize": 8, "fontStyle": "italic", "color": "#d4a017" },
+      "data": { "values": [{"x": "Poland", "y": 22, "label": "Peak: 22 shots, 10 on target"}] },
+      "encoding": {
+        "x":    { "field": "x", "type": "nominal", "sort": {"field": "MatchNumber"} },
+        "y":    { "field": "y", "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    }
+  ]
+}

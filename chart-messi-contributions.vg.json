@@ -1,0 +1,86 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Unified panel chart stacking goals and assists vertically.",
+  "data": { "url": "messi_contributions.csv" },
+  "vconcat": [
+    {
+      "title": { "text": "GOALS SCORED", "anchor": "start", "fontSize": 12, "fontWeight": "bold", "color": "#ffffff", "offset": 10 },
+      "width": "container",
+      "height": 120,
+      "transform": [{ "filter": "datum.contribution_type === 'goals'" }],
+      "layer": [
+        {
+          "mark": { "type": "line", "strokeWidth": 2.5, "color": "#58a6ff" },
+          "encoding": {
+            "x": { "field": "opponent", "type": "nominal", "sort": {"field": "sort_order", "op": "min"}, "axis": null },
+            "y": { "field": "count", "type": "quantitative", "title": null, "scale": {"domain": [0, 2]}, "axis": { "tickMinStep": 1, "gridColor": "#21262d" } }
+          }
+        },
+        {
+          "mark": { "type": "circle", "size": 60, "color": "#58a6ff", "opacity": 1 },
+          "encoding": {
+            "x": { "field": "opponent", "type": "nominal", "sort": {"field": "sort_order", "op": "min"} },
+            "y": { "field": "count", "type": "quantitative" },
+            "tooltip": [
+              {"field": "opponent", "type": "nominal", "title": "Opponent"},
+              {"field": "stage", "type": "nominal", "title": "Stage"},
+              {"field": "count", "type": "quantitative", "title": "Goals Scored"}
+            ]
+          }
+        },
+        {
+          "description": "Annotation — France final brace",
+          "mark": { "type": "text", "align": "center", "dy": -14, "fontSize": 8, "fontStyle": "italic", "color": "#d4a017" },
+          "data": { "values": [{"opponent": "France", "count": 2, "label": "Brace in the Final"}] },
+          "encoding": {
+            "x":    { "field": "opponent", "type": "nominal", "sort": {"field": "sort_order", "op": "min"} },
+            "y":    { "field": "count",    "type": "quantitative", "scale": {"domain": [0, 2]} },
+            "text": { "field": "label" }
+          }
+        }
+      ]
+    },
+    {
+      "title": { "text": "ASSISTS PROVIDED", "anchor": "start", "fontSize": 12, "fontWeight": "bold", "color": "#ffffff", "offset": 10 },
+      "width": "container",
+      "height": 120,
+      "transform": [{ "filter": "datum.contribution_type === 'assists'" }],
+      "layer": [
+        {
+          "mark": { "type": "line", "strokeWidth": 2.5, "color": "#d4a017" },
+          "encoding": {
+            "x": {
+              "field": "opponent", "type": "nominal",
+              "sort": {"field": "sort_order", "op": "min"},
+              "axis": { "labelAngle": -30, "labelFontSize": 11, "grid": false }
+            },
+            "y": { "field": "count", "type": "quantitative", "title": null, "scale": {"domain": [0, 2]}, "axis": { "tickMinStep": 1, "gridColor": "#21262d" } }
+          }
+        },
+        {
+          "mark": { "type": "circle", "size": 60, "color": "#d4a017", "opacity": 1 },
+          "encoding": {
+            "x": { "field": "opponent", "type": "nominal", "sort": {"field": "sort_order", "op": "min"} },
+            "y": { "field": "count", "type": "quantitative" },
+            "tooltip": [
+              {"field": "opponent", "type": "nominal", "title": "Opponent"},
+              {"field": "stage", "type": "nominal", "title": "Stage"},
+              {"field": "count", "type": "quantitative", "title": "Assists Provided"}
+            ]
+          }
+        },
+        {
+          "description": "Annotation — Croatia assist highlight",
+          "mark": { "type": "text", "align": "center", "dy": -14, "fontSize": 8, "fontStyle": "italic", "color": "#58a6ff" },
+          "data": { "values": [{"opponent": "Croatia", "count": 2, "label": "2 assists — Semi Final"}] },
+          "encoding": {
+            "x":    { "field": "opponent", "type": "nominal", "sort": {"field": "sort_order", "op": "min"} },
+            "y":    { "field": "count",    "type": "quantitative", "scale": {"domain": [0, 2]} },
+            "text": { "field": "label" }
+          }
+        }
+      ]
+    }
+  ],
+  "config": { "concat": { "spacing": 20 }, "view": { "stroke": "transparent" } }
+}

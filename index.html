@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messi's World Cup 2022</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;600&family=DM+Mono&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">FIFA World Cup 2022 · Qatar · Data Visualisation</p>
+      <h1 class="hero-title">Lionel Messi &amp; <span>Argentina</span></h1>
+      <p class="hero-sub">How the G.O.A.T finally won the World Cup</p>
+      <p class="hero-lead">
+        After 36 years of waiting, Argentina lifted the World Cup trophy in Qatar on
+        18 December 2022. This visualisation tells the story of how Lionel Messi led
+        his nation from a shock opening defeat to the greatest triumph in Argentine
+        football history — told entirely through data.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num">7</span>
+          <span class="stat-label">Goals</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Assists</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">690</span>
+          <span class="stat-label">Minutes Played</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">1<sup>st</sup></span>
+          <span class="stat-label">World Cup Title</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="section" id="journey">
+
+    <div class="section-label">01 — The Venues</div>
+    <h2 class="section-title">Where It All Happened</h2>
+    <p class="section-intro">
+      32 nations. 8 stadiums. 64 matches. The 2022 FIFA World Cup was hosted entirely
+      in Qatar — the first time the tournament was held in the Middle East.
+      Argentina played all 7 of their matches across 3 venues.
+    </p>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h3 class="card-title">1. World Cup 2022 Participating Nations</h3>
+      <p class="card-desc">Choropleth map — 32 qualified nations shown in <strong style="color:#58a6ff">blue</strong>, non-participants in grey, and <strong style="color:#ff4a4a">France</strong> in red as the 1st runner-up. <strong style="color:#d4a017">Argentina</strong> highlighted in gold as champions. Hover over any country to see their group and goals scored.</p>
+      <div id="chart-map" class="chart-placeholder"></div>  
+    </div>
+
+    <div class="two-col">
+      <div class="prose">
+        <h3 class="subsection-title">Argentina's Journey Match by Match</h3>
+        <p class="legend-row">
+          <span class="dot win"></span> Win &nbsp;&nbsp;
+          <span class="dot loss"></span> Loss &nbsp;&nbsp;
+          <span class="dot draw"></span> Penalties
+        </p>
+        <p class="tl-hint">👆Click any match to update the statistics chart →</p>
+        <ul class="timeline">
+          <li class="tl-item loss" data-opponent="Saudi Arabia" title="Click to view match statistics">
+            <span class="tl-stage">Group Stage</span>
+            <span class="tl-match">Argentina vs Saudi Arabia</span>
+            <span class="tl-score">1 – 2</span>
+            <span class="tl-note">The shock defeat that woke a nation</span>
+          </li>
+          <li class="tl-item win" data-opponent="Mexico" title="Click to view match statistics">
+            <span class="tl-stage">Group Stage</span>
+            <span class="tl-match">Argentina vs Mexico</span>
+            <span class="tl-score">2 – 0</span>
+            <span class="tl-note">Messi's free kick rescues the campaign</span>
+          </li>
+          <li class="tl-item win" data-opponent="Poland" title="Click to view match statistics">
+            <span class="tl-stage">Group Stage</span>
+            <span class="tl-match">Poland vs Argentina</span>
+            <span class="tl-score">0 – 2</span>
+            <span class="tl-note">Top of Group C confirmed</span>
+          </li>
+          <li class="tl-item win" data-opponent="Australia" title="Click to view match statistics">
+            <span class="tl-stage">Round of 16</span>
+            <span class="tl-match">Argentina vs Australia</span>
+            <span class="tl-score">2 – 1</span>
+            <span class="tl-note">Messi's solo goal, one for the ages</span>
+          </li>
+          <li class="tl-item draw" data-opponent="Netherlands" title="Click to view match statistics">
+            <span class="tl-stage">Quarter Final</span>
+            <span class="tl-match">Netherlands vs Argentina</span>
+            <span class="tl-score">2 – 2 (pen 4–3)</span>
+            <span class="tl-note">Heart-stopping, settled on penalties</span>
+          </li>
+          <li class="tl-item win" data-opponent="Croatia" title="Click to view match statistics">
+            <span class="tl-stage">Semi Final</span>
+            <span class="tl-match">Argentina vs Croatia</span>
+            <span class="tl-score">3 – 0</span>
+            <span class="tl-note">Messi's masterclass performance</span>
+          </li>
+          <li class="tl-item draw trophy" data-opponent="France" title="Click to view match statistics">
+            <span class="tl-stage">🏆 Final</span>
+            <span class="tl-match">Argentina vs France</span>
+            <span class="tl-score">3 – 3 (pen 4–2)</span>
+            <span class="tl-note">The greatest World Cup final ever played</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subsection-title">Match Statistics — Argentina vs Opponent</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px; line-height:1.7;">
+          Argentina played all <strong>7 matches</strong> across just <strong>3 stadiums</strong>
+          in Qatar. Use the dropdown below to compare key match statistics between
+          <strong class="hl">Argentina</strong> and each of their 7 opponents —
+          possession, total shots, and shots on target.<strong style="color: #d4a017" > Australia</strong> was put in the same group C as Argentina, where they lost 2 - 1 against Messi and the Argentine team.
+        </p>
+
+        <!-- Chart: Argentina vs opponent match stats -->
+        <div class="card">
+          <p class="card-desc">
+            <strong style="color:#58a6ff">Blue = Argentina</strong> &nbsp;·&nbsp; <strong style="color:#d4a017">Gold = Opponent</strong> &nbsp;·&nbsp;
+            Use the dropdown to switch between all 7 matches.
+          </p>
+          <div id="chart-match-stats"></div>
+        </div>
+
+        <p style="color:var(--text-dim); margin-top:14px; font-size: 14px; font-style:italic; line-height:1.7;">
+          Despite losing to Saudi Arabia with 69% possession and 14 shots,
+          Argentina dominated every other opponent statistically.
+          Their strongest showing was against Poland — 73% possession, 22 shots, 10 on target.
+        </p>
+        <p>
+          --------------------------------------------------------------------------------------------------------
+        </p>
+          <img src="saudilost.jpg" alt="Lost to Saudi" width="400" height="200">
+          <p style="color:var(--text-dim); margin-top:14px; font-size: 10px; font-style:italic; line-height:1.7;"></p>(BBC, 2022) Messi after the lost against Saudi</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="section section-dark" id="messi">
+
+    <div class="section-label">02 — The Player</div>
+    <h2 class="section-title">Messi in Numbers</h2>
+    <p class="section-intro">
+      Messi's 2022 World Cup campaign was one of the greatest individual performances
+      in the football history. He finished as the tournament's joint top scorer, won the
+      Golden Ball, and had a direct hand in 10 of Argentina's 15 goals.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-pill">
+        <span class="pill-num">7</span>
+        <span class="pill-label">Goals Scored</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-num">3</span>
+        <span class="pill-label">Assists</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-num">6.6</span>
+        <span class="pill-label">Expected Goals (xG)</span>
+      </div>
+      <div class="stat-pill">
+        <span class="pill-num">4</span>
+        <span class="pill-label">Penalties Scored</span>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom: 24px;">
+
+      <div class="card">
+        <h3 class="card-title">2. Goals &amp; Assists per Match</h3>
+        <p class="card-desc">Connected dot plot (vconcat) — Messi's goal and assist contributions across all 7 matches. <strong style="color:#58a6ff">Blue line = goals</strong>, <strong style="color:#d4a017">gold line = assists</strong>. He contributed in 6 of 7 matches — only Poland saw no goal, but still an assist.</p>
+        <div id="chart-messi-contributions" class="chart-placeholder"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">3. Actual Goals vs Expected Goals (xG)</h3>
+        <p class="card-desc">Layered line chart — <strong style="color:#58a6ff">solid blue = actual goals</strong>, <strong style="color:#8b949e">dashed grey = xG</strong> (statistical expectation). When the blue line sits above the dashed line, Messi outperformed what statistics predicted — most notably in the knockout rounds where it mattered most.</p>
+        <div id="chart-messi-xg" class="chart-placeholder"></div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">4. Elite Attacking Output: Threat vs. Playmaking</h3>
+      <p class="card-desc">Scatter plot matrix — players positioned by Expected Goals (xG) per 90 min on the Y-axis and Expected Assists (xA) per 90 min on the X-axis. The top-right quadrant represents <em>complete attackers</em> — players dangerous both as scorers and creators. Messi occupies this space uniquely among semi-final and final nations.</p>
+      <div id="chart-attacking-matrix" class="chart-placeholder"></div>
+    </div>
+
+  </section>
+
+
+  <section class="section" id="team">
+
+    <div class="section-label">03 — The Team</div>
+    <h2 class="section-title">Argentina's Team Performance</h2>
+    <p class="section-intro">
+      Argentina's triumph was not just about Messi. They were the most dominant team
+      in the tournament — maintaining 80%+ passing accuracy in every match,
+      conceding just 8 goals across 7 games, and scoring 15 in total.
+    </p>
+
+    <div class="three-col">
+
+      <div class="card">
+        <h3 class="card-title">5. Goals Scored vs Conceded</h3>
+        <p class="card-desc">Diverging bar chart — <strong style="color:#58a6ff">blue bars above zero = Argentina's goals scored</strong>, <strong style="color:#f85149">red bars below zero = goals conceded</strong>. The Saudi Arabia match stands out as the only negative balance. Every other match Argentina outscored their opponent.</p>
+        <div id="chart-goals" class="chart-placeholder"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">6. Possession &amp; Pass Accuracy</h3>
+        <p class="card-desc">Multi-series area line chart — <strong style="color:#d4a017">gold = possession %</strong>, <strong style="color:#58a6ff">blue = passing accuracy %</strong>. Argentina never dropped below 80% passing accuracy across all 7 matches — evidence of a cohesive, technically elite squad. The dashed line marks the 80% floor.</p>
+        <div id="chart-possession" class="chart-placeholder"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">7. Total Shots vs Shots on Target</h3>
+        <p class="card-desc">Overlapping bar chart — <strong style="color:#6f6f70">dark bar = total shots</strong>, <strong style="color:#58a6ff">blue bar = shots on target</strong>. Argentina were at their most clinical against Poland (22 shots, 10 on target) and least efficient against Mexico (5 shots). Shot volume alone does not tell the full story — conversion quality does.</p>
+        <div id="chart-shots" class="chart-placeholder"></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="section section-dark" id="tournament">
+
+    <div class="section-label">04 — The Tournament</div>
+    <h2 class="section-title">How Argentina Compared to All 32 Nations</h2>
+    <p class="section-intro">
+      Argentina did not just survive the tournament — they dominated it statistically.
+      They topped Group C, outscored their expected goals, and produced the tournament's
+      most complete attacking player.
+      <br>
+    </p>
+
+    <div class="two-col" style="margin-bottom: 24px;">
+
+      <div class="card">
+        <h3 class="card-title">8. Group Stage: Finishing Position by Group</h3>
+        <p class="card-desc">Swimlane dot matrix — each row is a group (A–H), each column is the finishing position (1st–4th). Dot size encodes goals scored; colour encodes confederation. Teams in the left two columns qualified. <strong style="color:#58a6ff">Argentina</strong> finished 2nd in Group C despite losing their opening match.</p>
+        <div id="chart-groups" class="chart-placeholder"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">9. All Teams: xG vs Actual Goals</h3>
+        <p class="card-desc">Annotated scatter plot — each point is one of the 32 nations. The dashed diagonal is the <em>performance parity line</em>: teams above it scored more than their xG predicted (clinical finishing), teams below it underperformed. <strong style="color:#58a6ff">Argentina</strong> sits almost exactly on the line — 15 goals, 15.2 xG. Pure precision.</p>
+        <div id="chart-team-xg" class="chart-placeholder"></div>
+      </div>
+
+      <p> Confederation - A regional governing body for football that represents a specific continent or geographic area.<br>
+
+      UEFA (Europe) - CONMEBOL (South America) - CAF (Africa) - CONCACAF (North, Central America, and the Caribbean) <br> AFC (Asia) - OFC (Oceania)</p>
+    </div>
+
+    
+
+    <div class="card" style="margin-top: 24px;">
+      <h3 class="card-title">Top Scorers — All Nations</h3>
+      <p class="card-desc" style="margin-bottom: 20px; max-width: 800px;">
+        Mbappé finished as top scorer with 8 goals, but Messi's
+        <strong class="hl">7 goals + 3 assists = 10 direct contributions</strong>
+        made him the decisive player of the tournament.
+        Two Argentine players — Messi and Julián Álvarez — rank in the
+        top 3. Use the <strong>slider</strong> to filter by minutes played
+        and reveal the most efficient scorers.
+      </p>
+      <div id="chart-top-scorers" style="width: 100%;"></div>
+    </div>
+
+  </section>
+
+  <section class="section section-dark" id="conclusion" style="border-top: 1px solid #21262d;">
+    <div class="section-label">05 — Conclusion</div>
+    <h2 class="section-title">The Coronation of a Legend</h2>
+    
+    <div class="two-col" style="align-items: center; gap: 40px; margin-top: 24px;">
+      <div class="prose">
+        <p style="font-size: 16px; line-height: 1.8; color: #c9d1d9; margin-bottom: 16px;">
+          The data leaves no room for debate: Lionel Messi's 2022 World Cup campaign was a historic blend of elite execution and leadership under immense pressure. After stumbling in the opening match against Saudi Arabia, Messi consistently stepped up when elimination loomed, scoring crucial breakthrough goals in the knockout rounds, creating elite attacking threat, and orchestrating his team's clinical tactical play.
+        </p>
+        <p style="font-size: 15px; line-height: 1.8; color: #8b949e;">
+          By anchoring a squad that dominated nearly every major tournament metric—from maintaining an unbreakable 80% passing accuracy floor to balancing clinical expected goals metrics—Messi did more than just secure his first World Cup title. He united a disciplined team, defied the statistical odds, and definitively closed the chapter on his journey to football immortality.
+        </p>
+      </div>
+
+      <div class="card" style="background: #161b22; border: 1px solid #30363d; padding: 24px; text-align: center; border-radius: 6px;">
+        <h4 style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: #b2edff; margin-bottom: 12px; letter-spacing: 1px;">
+          🏆 TOURNAMENT HONOURS 🏆
+        </h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+          <div style="background: #111318; padding: 12px; border-radius: 4px;">
+            <div style="font-size: 20px; font-weight: bold; color: #d4a017;">10</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase; margin-top: 4px;">Goal Contributions (7G + 3A)</div>
+          </div>
+          <div style="background: #111318; padding: 12px; border-radius: 4px;">
+            <div style="font-size: 20px; font-weight: bold; color: #d4a017;">5</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase; margin-top: 4px;">Player of the Match Awards</div>
+          </div>
+          <div style="background: #111318; padding: 12px; border-radius: 4px; grid-column: span 2;">
+            <div style="font-size: 16px; font-weight: 600; color: #58a6ff;">Adidas Golden Ball Winner</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase; margin-top: 2px;">Tournament's Best Player</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-title">Messi's World Cup 2022 — Argentina's Greatest Triumph</p>
+      <p class="footer-meta">
+        Created by Zaki Zikri &nbsp;·&nbsp; FIT2179 Data Visualisation 2 &nbsp;·&nbsp;
+        Monash University &nbsp;·&nbsp; Submitted 31 May 2026
+      </p>
+      <p class="footer-meta">
+        <strong>Data sources:</strong>
+        <a href="https://www.kaggle.com/datasets/swaptr/fifa-world-cup-2022-statistics" target="_blank">Kaggle - FIFA World Cup 2022 Team Data</a> — Team statistics (accessed May 2026) &nbsp;·&nbsp;
+        <a href="https://www.kaggle.com/datasets/swaptr/fifa-world-cup-2022-player-data" target="_blank">Kaggle - FIFA World Cup 2022 Player Data</a> — Player statistics (accessed May 2026) &nbsp;·&nbsp;
+        <a href="https://www.kaggle.com/datasets/die9origephit/fifa-world-cup-2022-complete-dataset" target="_blank">Kaggle — FIFA World Cup 2022 Complete Dataset</a> — Match data (accessed May 2026)
+        <br />
+        Background photograph: by Julian Finney/Getty Images - FIFA World Cup 2022 Final, Lusail Stadium, 18 December 2022.
+        Additional photo (Lost to Saudi) - BBC News. (2022, November 22). Argentina vs Saudi Arabia highlight: Lionel Messi, Di Maria skill no dey enough to deny Saudi Arabia victory for Qatar 2022 Fifa World Cup - <a href="https://www.bbc.com/pidgin/sport-63714777">BBC News Pidgin. </a> 
+        <br />
+        AI tools (Claude) used for grammar checking and code assistance — acknowledged per Monash University policy.
+      </p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

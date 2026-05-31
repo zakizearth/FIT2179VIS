@@ -1,0 +1,170 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "url": "argentina_matches.csv"
+  },
+  "width": "container",
+  "height": 320,
+  "transform": [
+    {
+      "fold": [
+        "messi_goals",
+        "messi_xg"
+      ],
+      "as": [
+        "metric",
+        "value"
+      ]
+    },
+    {
+      "calculate": "datum.metric === 'messi_goals' ? 'Actual Goals' : 'Expected Goals (xG)'",
+      "as": "Metric Type"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "opponent",
+      "type": "nominal",
+      "sort": {
+        "field": "sort_order",
+        "op": "min"
+      },
+      "title": null,
+      "axis": {
+        "labelAngle": -30,
+        "labelFontSize": 11,
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Goals / Expected Goals (xG)",
+      "axis": {
+        "tickMinStep": 0.5,
+        "gridColor": "#21262d"
+      }
+    },
+    "color": {
+      "type": "nominal",
+      "field": "Metric Type",
+      "title": null,
+      "scale": {
+        "domain": [
+          "Actual Goals",
+          "Expected Goals (xG)"
+        ],
+        "range": [
+          "#58a6ff",
+          "#8b949e"
+        ]
+      },
+      "legend": {
+        "orient": "none",
+        "legendX": 10,
+        "legendY": -15,
+        "labelFontSize": 11
+      }
+    },
+    "strokeDash": {
+      "type": "nominal",
+      "field": "Metric Type",
+      "scale": {
+        "domain": [
+          "Actual Goals",
+          "Expected Goals (xG)"
+        ],
+        "range": [
+          [],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "legend": null
+    }
+  },
+  "layer": [
+    {
+      "description": "Trend Lines",
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone",
+        "strokeWidth": 2.5
+      }
+    },
+    {
+      "description": "Data Point Nodes",
+      "mark": {
+        "type": "circle",
+        "size": 50,
+        "opacity": 1
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "opponent",
+            "type": "nominal",
+            "title": "Opponent"
+          },
+          {
+            "field": "stage",
+            "type": "nominal",
+            "title": "Stage"
+          },
+          {
+            "field": "Metric Type",
+            "type": "nominal",
+            "title": "Metric"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Value",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Annotation \u2014 xG overperformance label",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": -8,
+        "fontSize": 8,
+        "fontStyle": "italic",
+        "color": "#d4a017"
+      },
+      "data": {
+        "values": [
+          {
+            "opponent": "France",
+            "value": 2,
+            "label": "7 goals vs 6.6 xG \u2014 outperformed expectations"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "opponent",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": "transparent"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Elite attacking profiles tracking goals vs creative playmaker threat.",
+  "width": "container",
+  "height": 400,
+  "data": {
+    "url": "player_stats.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.minutes_90s >= 2.0"
+    },
+    {
+      "filter": "datum.xg_per90 > 0.15 || datum.xg_assist_per90 > 0.15"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#21262d",
+        "strokeDash": [
+          4,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "datum": 0.2
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#21262d",
+        "strokeDash": [
+          4,
+          4
+        ]
+      },
+      "encoding": {
+        "y": {
+          "datum": 0.25
+        }
+      }
+    },
+    {
+      "description": "Quadrant label \u2014 Pure Goalscorer",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": 0,
+        "fontSize": 9,
+        "fontWeight": 600,
+        "color": "#444c56"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 0.02,
+            "y": 0.75,
+            "label": "Pure Goalscorer"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.05,
+              0.8
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              0.9
+            ]
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "description": "Quadrant label \u2014 Pure Playmaker",
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -4,
+        "dy": 0,
+        "fontSize": 9,
+        "fontWeight": 600,
+        "color": "#444c56"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 0.75,
+            "y": 0.1,
+            "label": "Pure Playmaker"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.05,
+              0.8
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              0.9
+            ]
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "description": "Quadrant label \u2014 Complete Attacker",
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -4,
+        "dy": 0,
+        "fontSize": 9,
+        "fontWeight": 600,
+        "color": "#58a6ff",
+        "opacity": 0.7
+      },
+      "data": {
+        "values": [
+          {
+            "x": 0.75,
+            "y": 0.87,
+            "label": "\u25b2 Complete Attacker"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.05,
+              0.8
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              0.9
+            ]
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "size": 140,
+        "stroke": "#111318",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "xg_assist_per90",
+          "type": "quantitative",
+          "title": "Expected Assists (xA) per 90 Minutes",
+          "axis": {
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "xg_per90",
+          "type": "quantitative",
+          "title": "Expected Goals (xG) per 90 Minutes",
+          "axis": {
+            "grid": false
+          }
+        },
+        "color": {
+          "field": "team",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Argentina",
+              "France",
+              "Croatia",
+              "Morocco"
+            ],
+            "range": [
+              "#58a6ff",
+              "#f85149",
+              "#adb5bd",
+              "#f4a261"
+            ]
+          },
+          "legend": {
+            "title": "Represented Nation"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "player",
+            "type": "nominal",
+            "title": "Player"
+          },
+          {
+            "field": "team",
+            "type": "nominal",
+            "title": "Team"
+          },
+          {
+            "field": "goals",
+            "type": "quantitative",
+            "title": "Total Goals"
+          },
+          {
+            "field": "assists",
+            "type": "quantitative",
+            "title": "Total Assists"
+          },
+          {
+            "field": "xg_per90",
+            "type": "quantitative",
+            "title": "xG / 90",
+            "format": ".2f"
+          },
+          {
+            "field": "xg_assist_per90",
+            "type": "quantitative",
+            "title": "xA / 90",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -4,
+        "font": "DM Sans",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#ffffff"
+      },
+      "transform": [
+        {
+          "filter": "datum.player == 'Lionel Messi' || datum.player == 'Kylian Mbapp\u00e9'"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "xg_assist_per90",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "xg_per90",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "player",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "Annotation \u2014 threshold lines explanation",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": 0,
+        "fontSize": 8,
+        "fontStyle": "italic",
+        "color": "#6e7681"
+      },
+      "data": {
+        "values": [
+          {
+            "x": 0.21,
+            "y": 0.03,
+            "label": "xA threshold: 0.20"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.05,
+              0.8
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              0.9
+            ]
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

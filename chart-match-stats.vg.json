@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 300,
+  "data": { "url": "argentina_all_matches.csv", "format": { "type": "csv" } },
+  "params": [
+    {
+      "name": "match_select",
+      "value": "Australia",
+      "bind": {
+        "input": "select",
+        "options": ["Saudi Arabia", "Mexico", "Poland", "Australia", "Netherlands", "Croatia", "France"],
+        "labels":  ["Saudi Arabia (L 1–2)", "Mexico (W 2–0)", "Poland (W 2–0)", "Australia (W 2–1)", "Netherlands (W pen 4–3)", "Croatia (W 3–0)", "France (W pen 4–2)"],
+        "name": "Select Match: "
+      }
+    }
+  ],
+  "transform": [
+    { "filter": "datum.opponent == match_select" },
+    {
+      "fold": ["arg_shots", "opp_shots", "arg_sot", "opp_sot", "arg_possession", "opp_possession"],
+      "as": ["raw_metric", "raw_value"]
+    },
+    {
+      "calculate": "datum.raw_metric === 'arg_shots' ? 'Total Shots' : datum.raw_metric === 'opp_shots' ? 'Total Shots' : datum.raw_metric === 'arg_sot' ? 'Shots on Target' : datum.raw_metric === 'opp_sot' ? 'Shots on Target' : datum.raw_metric === 'arg_possession' ? 'Possession (%)' : 'Possession (%)'",
+      "as": "metric"
+    },
+    {
+      "calculate": "datum.raw_metric === 'arg_shots' || datum.raw_metric === 'arg_sot' || datum.raw_metric === 'arg_possession' ? 'Argentina' : datum.opponent",
+      "as": "team"
+    },
+    { "calculate": "toNumber(datum.raw_value)", "as": "value" }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusTopLeft": 3, "cornerRadiusTopRight": 3 },
+      "encoding": {
+        "y": {
+          "field": "metric", "type": "nominal",
+          "sort": ["Possession (%)", "Total Shots", "Shots on Target"],
+          "axis": { "title": null, "labelFontSize": 11 }
+        },
+        "x": {
+          "field": "value", "type": "quantitative",
+          "axis": { "title": "Value", "tickMinStep": 1, "grid": true }
+        },
+        "yOffset": { "field": "team", "type": "nominal" },
+        "color": {
+          "field": "team", "type": "nominal",
+          "scale": {
+            "domain": ["Argentina", "Saudi Arabia", "Mexico", "Poland", "Australia", "Netherlands", "Croatia", "France"],
+            "range":  ["#58a6ff",   "#d4a017",      "#d4a017", "#d4a017", "#d4a017",  "#d4a017",     "#d4a017", "#d4a017"]
+          },
+          "legend": { "title": null, "orient": "top", "direction": "horizontal", "labelFontSize": 11 }
+        },
+        "tooltip": [
+          { "field": "team",   "title": "Team" },
+          { "field": "metric", "title": "Stat" },
+          { "field": "value",  "title": "Value" }
+        ]
+      }
+    },
+    {
+      "description": "Annotation — blue = Argentina instruction",
+      "mark": { "type": "text", "align": "left", "dx": 4, "dy": 0, "fontSize": 9, "fontStyle": "italic", "color": "#58a6ff" },
+      "data": { "values": [{"metric": "Possession (%)", "value": 95, "label": "← Blue = Argentina"}] },
+      "encoding": {
+        "y":    { "field": "metric", "type": "nominal", "sort": ["Possession (%)","Total Shots","Shots on Target"] },
+        "x":    { "field": "value",  "type": "quantitative" },
+        "text": { "field": "label" }
+      }
+    }
+  ]
+}
